@@ -42,14 +42,22 @@ LANGS = {
 CSS = """
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap');
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ── Base reset ── */
+*, *::before, *::after { box-sizing: border-box; }
 
-body, .gradio-container, .main, .wrap {
+body, .gradio-container {
     background: #F8F5F0 !important;
     font-family: 'DM Sans', sans-serif !important;
+    color: #222 !important;
 }
 
 .gradio-container { max-width: 1080px !important; margin: 0 auto !important; padding: 20px !important; }
+
+/* ── Page background ── */
+.main, .contain, .gap, .panel, .tabitem, .tab-content,
+.gradio-container > .contain, .gradio-container > .main {
+    background: #F8F5F0 !important;
+}
 
 /* ── Header ── */
 .app-header {
@@ -96,42 +104,59 @@ body, .gradio-container, .main, .wrap {
     line-height: 1.6;
 }
 
-/* ── Force ALL inputs/blocks to white ── */
-.gradio-container input,
+/* ══════════════════════════════════════════════
+   INPUT FIXES — scoped tightly to form controls
+   NEVER apply background/color to .block broadly
+   ══════════════════════════════════════════════ */
+
+/* White background + dark text on all real inputs */
+.gradio-container input[type="text"],
+.gradio-container input[type="number"],
+.gradio-container input[type="search"],
+.gradio-container input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
 .gradio-container textarea,
-.gradio-container select,
-input[type="number"],
-input[type="text"],
-.block, .form, .box,
-label.block, div.block,
-.gr-form, .gr-box,
-.svelte-1ed2p3z,
-[data-testid="block"],
-.gap, .panel,
-.tabitem, .tab-content {
-    background: white !important;
-    background-color: white !important;
+.gradio-container select {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+    -webkit-text-fill-color: #1a1a1a !important;
+    border: 1.5px solid #E8E0D5 !important;
+    border-radius: 8px !important;
 }
 
-/* Sliders */
+/* Slider accent */
 input[type="range"] { accent-color: #7a1212 !important; }
-.wrap.svelte-1ed2p3z { background: white !important; }
+
+/* Dropdown container backgrounds */
+.gradio-container .wrap input,
+.gradio-container .wrap-inner input,
+.gradio-container .secondary-wrap input {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+    -webkit-text-fill-color: #1a1a1a !important;
+}
+
+/* Dropdown list popup */
+.gradio-container .options { background: #ffffff !important; border: 1px solid #E8E0D5 !important; }
+.gradio-container .item    { color: #222 !important; background: transparent !important; }
+.gradio-container .item:hover,
+.gradio-container .item.selected { background: #FBF8F4 !important; color: #7a1212 !important; }
+
+/* Form/block backgrounds — use neutral, NOT white, so HTML output areas don't fight */
+.gradio-container .form,
+.gradio-container .gr-form,
+.gradio-container .gr-box,
+.gradio-container [data-testid="block"] {
+    background: transparent !important;
+}
 
 /* Labels */
-label span, .label-wrap span {
+.gradio-container label span,
+.gradio-container .label-wrap span {
     color: #444 !important;
     font-size: 0.82em !important;
     font-weight: 600 !important;
     letter-spacing: 0.5px !important;
     text-transform: uppercase !important;
-}
-
-/* Dropdown */
-.wrap select, select.svelte-1ed2p3z {
-    background: white !important;
-    color: #333 !important;
-    border: 1.5px solid #E8E0D5 !important;
-    border-radius: 8px !important;
 }
 
 /* ── Tabs ── */
@@ -151,16 +176,6 @@ label span, .label-wrap span {
     font-weight: 600 !important;
 }
 
-/* ── Cards ── */
-.card {
-    background: white;
-    border-radius: 14px;
-    padding: 28px;
-    border: 1px solid #EDE8E0;
-    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
-    margin-bottom: 16px;
-}
-
 /* ── Buttons ── */
 .gr-button-primary, button.primary, button[variant="primary"] {
     background: #7a1212 !important;
@@ -177,6 +192,22 @@ label span, .label-wrap span {
 }
 .gr-button-primary:hover { background: #5a0d0d !important; }
 
+/* ══════════════════════════════════════════════
+   OUTPUT CARD STYLES — explicit colors on every
+   element so nothing inherits invisible values
+   ══════════════════════════════════════════════ */
+
+/* ── Cards ── */
+.card {
+    background: #ffffff !important;
+    border-radius: 14px;
+    padding: 28px;
+    border: 1px solid #EDE8E0;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    margin-bottom: 16px;
+    color: #222 !important;
+}
+
 /* ── Section labels ── */
 .slbl {
     display: block;
@@ -184,66 +215,71 @@ label span, .label-wrap span {
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #7a1212;
+    color: #7a1212 !important;
     margin-bottom: 10px;
 }
-
-/* ── Stat boxes ── */
-.stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 16px 0; }
-.stat { background: #FBF8F4; border: 1px solid #EDE8E0; border-radius: 10px; padding: 16px; text-align: center; }
-.snum { display: block; font-family: 'DM Serif Display', serif; font-size: 1.7em; color: #7a1212; line-height: 1; margin-bottom: 4px; }
-.slbl2 { font-size: 0.72em; color: #999; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
-
-/* ── Table ── */
-.tbl { width: 100%; border-collapse: collapse; font-size: 0.85em; }
-.tbl th { padding: 10px 12px; text-align: left; background: #FBF8F4; color: #555; font-weight: 600; font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.5px; }
-.tbl td { padding: 10px 12px; border-bottom: 1px solid #F0EBE3; color: #444; }
-.tbl tr:last-child td { border-bottom: none; }
-.tbl .win { color: #7a1212; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.tbl .num { font-family: 'JetBrains Mono', monospace; color: #666; }
 
 /* ── Fresh bar ── */
 .fbar-wrap { background: #F0EBE3; border-radius: 6px; height: 8px; overflow: hidden; flex: 1; }
 .fbar-fill { height: 100%; border-radius: 6px; }
 
+/* ── Stat boxes ── */
+.stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 16px 0; }
+.stat { background: #FBF8F4 !important; border: 1px solid #EDE8E0; border-radius: 10px; padding: 16px; text-align: center; }
+.snum { display: block !important; font-family: 'DM Serif Display', serif !important; font-size: 1.7em !important; color: #7a1212 !important; line-height: 1 !important; margin-bottom: 4px !important; }
+.slbl2 { font-size: 0.72em !important; color: #777 !important; text-transform: uppercase !important; letter-spacing: 1px !important; font-weight: 500 !important; }
+
+/* ── Table ── */
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+.tbl th { padding: 10px 12px !important; text-align: left !important; background: #FBF8F4 !important; color: #444 !important; font-weight: 600 !important; font-size: 0.8em !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; }
+.tbl td { padding: 10px 12px !important; border-bottom: 1px solid #F0EBE3 !important; color: #333 !important; }
+.tbl tr:last-child td { border-bottom: none !important; }
+.tbl .win { color: #7a1212 !important; font-weight: 700 !important; font-family: 'JetBrains Mono', monospace !important; }
+.tbl .num { font-family: 'JetBrains Mono', monospace !important; color: #555 !important; }
+
 /* ── Code block ── */
 .codebox {
-    background: #1e1e2e;
-    border-radius: 10px;
-    padding: 16px 20px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78em;
-    line-height: 1.9;
-    color: #cdd6f4;
-    margin-top: 12px;
+    background: #f5f0eb !important;
+    border: 1px solid #E8E0D5 !important;
+    border-radius: 10px !important;
+    padding: 16px 20px !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.78em !important;
+    line-height: 1.9 !important;
+    color: #2d2d2d !important;
+    margin-top: 12px !important;
 }
-.codebox .kw { color: #cba6f7; }
-.codebox .val { color: #a6e3a1; font-weight: 500; }
-.codebox .cmt { color: #6c7086; }
+.codebox .kw  { color: #7a1212 !important; font-weight: 600 !important; }
+.codebox .val { color: #166534 !important; font-weight: 600 !important; }
+.codebox .cmt { color: #888 !important; font-style: italic !important; }
 
 /* ── Phone ── */
-.phone-outer { display: flex; justify-content: center; padding: 10px 0 20px; }
-.phone { background: #111827; border-radius: 40px; padding: 18px; width: 270px; box-shadow: 0 24px 64px rgba(0,0,0,0.35), inset 0 0 0 2px #374151; }
-.notch { background: #111827; border-radius: 14px; height: 22px; width: 80px; margin: 0 auto 14px; border: 2px solid #1f2937; }
-.screen { background: #128c7e; border-radius: 22px; overflow: hidden; }
-.chat-hdr { background: #075e54; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
-.avatar { width: 32px; height: 32px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 13px; flex-shrink: 0; }
-.contact { }
-.cname { color: white; font-size: 13px; font-weight: 600; font-family: 'DM Sans', sans-serif; }
-.cstatus { color: #a7f3d0; font-size: 10px; font-family: 'DM Sans', sans-serif; }
-.chat-body { background: #ece5dd url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d1c4b2' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); padding: 12px; min-height: 160px; }
-.bubble { background: #dcf8c6; border-radius: 14px 14px 4px 14px; padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; line-height: 1.65; color: #1a1a1a; white-space: pre-wrap; word-break: break-word; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
-.btime { text-align: right; font-size: 9.5px; color: #075e54; margin-top: 5px; font-family: 'DM Sans', sans-serif; }
-.charcount { text-align: center; font-size: 0.8em; font-family: 'JetBrains Mono', monospace; margin-top: 8px; }
+.phone-outer { display: flex !important; justify-content: center !important; padding: 10px 0 20px !important; }
+.phone { background: #111827 !important; border-radius: 40px !important; padding: 18px !important; width: 270px !important; box-shadow: 0 24px 64px rgba(0,0,0,0.35), inset 0 0 0 2px #374151 !important; }
+.notch { background: #111827 !important; border-radius: 14px !important; height: 22px !important; width: 80px !important; margin: 0 auto 14px !important; border: 2px solid #1f2937 !important; }
+.screen { background: #128c7e !important; border-radius: 22px !important; overflow: hidden !important; }
+.chat-hdr { background: #075e54 !important; padding: 10px 14px !important; display: flex !important; align-items: center !important; gap: 10px !important; }
+.avatar { width: 32px !important; height: 32px !important; background: #25d366 !important; border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important; color: white !important; font-weight: 700 !important; font-size: 13px !important; flex-shrink: 0 !important; }
+.cname { color: white !important; font-size: 13px !important; font-weight: 600 !important; font-family: 'DM Sans', sans-serif !important; }
+.cstatus { color: #a7f3d0 !important; font-size: 10px !important; font-family: 'DM Sans', sans-serif !important; }
+.chat-body { background: #ece5dd url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d1c4b2' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") !important; padding: 12px !important; min-height: 160px !important; }
+.bubble { background: #dcf8c6 !important; border-radius: 14px 14px 4px 14px !important; padding: 10px 12px !important; font-family: 'JetBrains Mono', monospace !important; font-size: 10.5px !important; line-height: 1.65 !important; color: #1a1a1a !important; white-space: pre-wrap !important; word-break: break-word !important; }
+.btime { text-align: right !important; font-size: 9.5px !important; color: #075e54 !important; margin-top: 5px !important; font-family: 'DM Sans', sans-serif !important; }
+.charcount { text-align: center !important; font-size: 0.8em !important; font-family: 'JetBrains Mono', monospace !important; margin-top: 8px !important; }
 
 /* ── How it works steps ── */
-.step { background: white; border-radius: 12px; padding: 20px 24px; border-left: 4px solid #7a1212; margin-bottom: 12px; }
-.stepn { font-family: 'DM Serif Display', serif; font-size: 1.5em; color: #7a1212; margin-right: 8px; }
-.stept { font-size: 0.95em; font-weight: 600; color: #222; }
-.stepc { font-size: 0.83em; color: #666; line-height: 1.65; margin-top: 6px; }
+.step { background: white !important; border-radius: 12px !important; padding: 20px 24px !important; border-left: 4px solid #7a1212 !important; margin-bottom: 12px !important; }
+.stepn { font-family: 'DM Serif Display', serif !important; font-size: 1.5em !important; color: #7a1212 !important; margin-right: 8px !important; }
+.stept { font-size: 0.95em !important; font-weight: 600 !important; color: #222 !important; }
+.stepc { font-size: 0.83em !important; color: #555 !important; line-height: 1.65 !important; margin-top: 6px !important; }
 
 /* ── Result placeholder ── */
-.placeholder { text-align: center; padding: 60px 20px; color: #bbb; font-size: 0.9em; }
+.placeholder { text-align: center !important; padding: 60px 20px !important; color: #aaa !important; font-size: 0.9em !important; }
+
+/* ── Prose paragraphs inside cards ── */
+.card p, .card span:not(.slbl):not(.snum):not(.slbl2) { color: #444 !important; }
+.card strong { color: #222 !important; }
+.card code { color: #7a1212 !important; background: #f5f0eb !important; }
 
 footer { display: none !important; }
 """
