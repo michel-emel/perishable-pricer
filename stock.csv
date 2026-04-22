@@ -1,0 +1,121 @@
+sku_id,product,purchased_at,quantity,unit_cost_xaf,shelf_life_hours,supplier
+TOM_001,tomato,2026-04-18T09:06,4,311.0,72,Producteur Mbalmayo
+TOM_002,tomato,2026-04-18T13:33,7,287.0,72,Marché Central Yaoundé
+TOM_003,tomato,2026-04-17T21:24,6,333.0,72,Marché Central Yaoundé
+TOM_004,tomato,2026-04-19T22:34,6,312.0,72,Producteur Mbalmayo
+TOM_005,tomato,2026-04-19T08:29,6,345.0,72,Coopérative Adamaoua
+TOM_006,tomato,2026-04-18T06:16,5,311.0,72,Fournisseur Bafoussam
+TOM_007,tomato,2026-04-19T16:49,7,319.0,72,Fournisseur Bafoussam
+TOM_008,tomato,2026-04-18T05:59,2,324.0,72,Fournisseur Bafoussam
+TOM_009,tomato,2026-04-18T10:01,2,305.0,72,Producteur Mbalmayo
+TOM_010,tomato,2026-04-18T02:11,7,334.0,72,Marché Central Yaoundé
+TOM_011,tomato,2026-04-19T18:42,4,313.0,72,Producteur Mbalmayo
+TOM_012,tomato,2026-04-19T21:03,2,328.0,72,Producteur Mbalmayo
+TOM_013,tomato,2026-04-18T10:48,4,348.0,72,Grossiste Douala
+TOM_014,tomato,2026-04-19T08:30,3,313.0,72,Marché Central Yaoundé
+TOM_015,tomato,2026-04-19T19:00,6,289.0,72,Grossiste Douala
+TOM_016,tomato,2026-04-19T16:50,4,327.0,72,Ferme Obala
+TOM_017,tomato,2026-04-19T04:38,5,338.0,72,Marché Central Yaoundé
+TOM_018,tomato,2026-04-19T11:52,6,338.0,72,Marché Central Yaoundé
+TOM_019,tomato,2026-04-18T07:19,7,307.0,72,Marché Central Yaoundé
+TOM_020,tomato,2026-04-18T14:24,3,290.0,72,Fournisseur Bafoussam
+TOM_021,tomato,2026-04-19T18:24,6,281.0,72,Fournisseur Bafoussam
+TOM_022,tomato,2026-04-18T15:26,6,329.0,72,Grossiste Douala
+TOM_023,tomato,2026-04-18T08:43,5,312.0,72,Grossiste Douala
+TOM_024,tomato,2026-04-19T21:53,5,288.0,72,Marché Central Yaoundé
+TOM_025,tomato,2026-04-18T15:13,7,313.0,72,Grossiste Douala
+TOM_026,tomato,2026-04-18T09:37,5,324.0,72,Fournisseur Bafoussam
+TOM_027,tomato,2026-04-18T21:53,6,319.0,72,Producteur Mbalmayo
+TOM_028,tomato,2026-04-20T04:12,3,311.0,72,Producteur Mbalmayo
+TOM_029,tomato,2026-04-19T17:33,7,309.0,72,Producteur Mbalmayo
+TOM_030,tomato,2026-04-19T16:25,7,284.0,72,Grossiste Douala
+MLK_001,milk,2026-04-20T00:22,2,479.0,24,Ferme Obala
+MLK_002,milk,2026-04-19T18:51,3,528.0,24,Fournisseur Bafoussam
+MLK_003,milk,2026-04-19T16:42,2,491.0,24,Ferme Obala
+MLK_004,milk,2026-04-20T02:39,4,452.0,24,Grossiste Douala
+MLK_005,milk,2026-04-20T04:11,3,522.0,24,Coopérative Adamaoua
+MLK_006,milk,2026-04-20T02:46,2,500.0,24,Marché Central Yaoundé
+MLK_007,milk,2026-04-20T02:57,2,520.0,24,Fournisseur Bafoussam
+MLK_008,milk,2026-04-19T22:22,2,480.0,24,Producteur Mbalmayo
+MLK_009,milk,2026-04-19T17:23,4,486.0,24,Ferme Obala
+MLK_010,milk,2026-04-20T03:38,1,546.0,24,Coopérative Adamaoua
+MLK_011,milk,2026-04-19T11:49,2,520.0,24,Coopérative Adamaoua
+MLK_012,milk,2026-04-19T10:36,2,528.0,24,Fournisseur Bafoussam
+MLK_013,milk,2026-04-19T15:39,3,495.0,24,Fournisseur Bafoussam
+MLK_014,milk,2026-04-20T04:04,2,540.0,24,Coopérative Adamaoua
+MLK_015,milk,2026-04-19T20:53,3,470.0,24,Marché Central Yaoundé
+MLK_016,milk,2026-04-19T18:24,2,468.0,24,Marché Central Yaoundé
+MLK_017,milk,2026-04-19T12:52,2,526.0,24,Ferme Obala
+MLK_018,milk,2026-04-19T21:21,3,513.0,24,Marché Central Yaoundé
+MLK_019,milk,2026-04-19T18:19,3,515.0,24,Coopérative Adamaoua
+MLK_020,milk,2026-04-19T21:41,1,454.0,24,Coopérative Adamaoua
+MLK_021,milk,2026-04-19T20:07,3,483.0,24,Grossiste Douala
+MLK_022,milk,2026-04-20T03:55,1,509.0,24,Coopérative Adamaoua
+MLK_023,milk,2026-04-20T02:35,4,543.0,24,Marché Central Yaoundé
+MLK_024,milk,2026-04-19T23:03,3,509.0,24,Producteur Mbalmayo
+MLK_025,milk,2026-04-20T05:32,2,546.0,24,Ferme Obala
+MLK_026,milk,2026-04-19T14:20,2,458.0,24,Grossiste Douala
+MLK_027,milk,2026-04-19T20:16,2,499.0,24,Marché Central Yaoundé
+MLK_028,milk,2026-04-19T18:33,4,497.0,24,Ferme Obala
+MLK_029,milk,2026-04-20T00:39,3,483.0,24,Marché Central Yaoundé
+MLK_030,milk,2026-04-19T21:13,3,452.0,24,Grossiste Douala
+TIL_001,tilapia,2026-04-19T17:36,2,1958.0,18,Coopérative Adamaoua
+TIL_002,tilapia,2026-04-19T21:41,1,1643.0,18,Producteur Mbalmayo
+TIL_003,tilapia,2026-04-19T19:54,1,1712.0,18,Grossiste Douala
+TIL_004,tilapia,2026-04-19T19:05,2,1907.0,18,Coopérative Adamaoua
+TIL_005,tilapia,2026-04-20T04:23,3,1966.0,18,Grossiste Douala
+TIL_006,tilapia,2026-04-20T05:26,1,1822.0,18,Fournisseur Bafoussam
+TIL_007,tilapia,2026-04-20T00:26,2,1932.0,18,Producteur Mbalmayo
+TIL_008,tilapia,2026-04-20T01:14,3,1981.0,18,Marché Central Yaoundé
+TIL_009,tilapia,2026-04-20T01:38,3,1806.0,18,Marché Central Yaoundé
+TIL_010,tilapia,2026-04-19T15:57,1,1666.0,18,Producteur Mbalmayo
+TIL_011,tilapia,2026-04-20T05:19,3,1774.0,18,Fournisseur Bafoussam
+TIL_012,tilapia,2026-04-19T16:37,3,1899.0,18,Coopérative Adamaoua
+TIL_013,tilapia,2026-04-19T16:38,1,1957.0,18,Marché Central Yaoundé
+TIL_014,tilapia,2026-04-20T01:15,2,1909.0,18,Fournisseur Bafoussam
+TIL_015,tilapia,2026-04-19T20:04,3,1749.0,18,Marché Central Yaoundé
+TIL_016,tilapia,2026-04-19T18:47,1,1705.0,18,Ferme Obala
+TIL_017,tilapia,2026-04-19T15:56,1,1696.0,18,Coopérative Adamaoua
+TIL_018,tilapia,2026-04-19T17:31,1,1661.0,18,Ferme Obala
+TIL_019,tilapia,2026-04-20T03:18,3,1840.0,18,Producteur Mbalmayo
+TIL_020,tilapia,2026-04-20T03:03,3,1724.0,18,Coopérative Adamaoua
+TIL_021,tilapia,2026-04-19T18:20,2,1989.0,18,Fournisseur Bafoussam
+TIL_022,tilapia,2026-04-20T03:50,2,1606.0,18,Coopérative Adamaoua
+TIL_023,tilapia,2026-04-20T02:33,1,1653.0,18,Coopérative Adamaoua
+TIL_024,tilapia,2026-04-20T04:10,3,1803.0,18,Fournisseur Bafoussam
+TIL_025,tilapia,2026-04-19T19:35,2,1832.0,18,Producteur Mbalmayo
+TIL_026,tilapia,2026-04-19T17:56,1,1886.0,18,Coopérative Adamaoua
+TIL_027,tilapia,2026-04-19T18:54,2,1652.0,18,Producteur Mbalmayo
+TIL_028,tilapia,2026-04-19T16:05,1,1759.0,18,Producteur Mbalmayo
+TIL_029,tilapia,2026-04-20T01:29,2,1795.0,18,Producteur Mbalmayo
+TIL_030,tilapia,2026-04-19T15:39,2,1715.0,18,Marché Central Yaoundé
+BAN_001,banana,2026-04-16T13:13,7,121.0,120,Grossiste Douala
+BAN_002,banana,2026-04-17T17:08,6,126.0,120,Producteur Mbalmayo
+BAN_003,banana,2026-04-19T16:31,3,145.0,120,Fournisseur Bafoussam
+BAN_004,banana,2026-04-17T20:46,9,176.0,120,Grossiste Douala
+BAN_005,banana,2026-04-17T00:46,7,148.0,120,Producteur Mbalmayo
+BAN_006,banana,2026-04-20T04:17,8,127.0,120,Fournisseur Bafoussam
+BAN_007,banana,2026-04-16T22:22,6,168.0,120,Fournisseur Bafoussam
+BAN_008,banana,2026-04-18T03:02,4,156.0,120,Ferme Obala
+BAN_009,banana,2026-04-16T18:41,5,156.0,120,Ferme Obala
+BAN_010,banana,2026-04-18T18:04,5,146.0,120,Coopérative Adamaoua
+BAN_011,banana,2026-04-17T15:24,4,172.0,120,Producteur Mbalmayo
+BAN_012,banana,2026-04-19T06:12,6,134.0,120,Producteur Mbalmayo
+BAN_013,banana,2026-04-17T06:22,9,169.0,120,Grossiste Douala
+BAN_014,banana,2026-04-19T23:36,3,156.0,120,Fournisseur Bafoussam
+BAN_015,banana,2026-04-19T15:58,5,169.0,120,Producteur Mbalmayo
+BAN_016,banana,2026-04-19T16:11,5,175.0,120,Coopérative Adamaoua
+BAN_017,banana,2026-04-19T14:06,7,137.0,120,Marché Central Yaoundé
+BAN_018,banana,2026-04-19T18:54,4,121.0,120,Fournisseur Bafoussam
+BAN_019,banana,2026-04-20T00:40,8,130.0,120,Marché Central Yaoundé
+BAN_020,banana,2026-04-17T21:15,3,161.0,120,Coopérative Adamaoua
+BAN_021,banana,2026-04-18T16:12,9,139.0,120,Ferme Obala
+BAN_022,banana,2026-04-16T17:59,6,171.0,120,Coopérative Adamaoua
+BAN_023,banana,2026-04-20T01:49,9,131.0,120,Marché Central Yaoundé
+BAN_024,banana,2026-04-19T06:03,4,154.0,120,Fournisseur Bafoussam
+BAN_025,banana,2026-04-18T14:02,3,123.0,120,Grossiste Douala
+BAN_026,banana,2026-04-18T03:43,5,126.0,120,Producteur Mbalmayo
+BAN_027,banana,2026-04-16T21:59,5,123.0,120,Coopérative Adamaoua
+BAN_028,banana,2026-04-19T20:29,9,171.0,120,Fournisseur Bafoussam
+BAN_029,banana,2026-04-16T15:20,5,179.0,120,Producteur Mbalmayo
+BAN_030,banana,2026-04-17T03:10,8,159.0,120,Ferme Obala
